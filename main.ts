@@ -7,5 +7,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "Excellent thread count on the human, shame the bellhop only rings the treat bag when I threaten to write this review.";
 
+// The gate only accepts 1–159 UTF-8 characters, non-whitespace: fail loudly
+// here rather than shipping an entry the scorer would list at 0.
+if (ENTRY.length < 1 || ENTRY.length > 159 || ENTRY.trim() === "") {
+  throw new Error(`entry is ${ENTRY.length} chars; the gate needs 1–159`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
